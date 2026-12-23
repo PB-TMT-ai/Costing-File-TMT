@@ -319,11 +319,16 @@ def update_change_log(args, margins):
         for i, item in enumerate(LOG_ITEMS):
             ws.cell(row=i + 3, column=1, value=item)
 
-    # Find existing date column or next available slot
+    # Find existing date column, or insert before the first later date to keep columns chronological
     raipur_col = None
     col = 2
     while ws.cell(row=1, column=col).value is not None:
-        if str(ws.cell(row=1, column=col).value) == date_str:
+        header = str(ws.cell(row=1, column=col).value)
+        if header == date_str:
+            raipur_col = col
+            break
+        if header > date_str:  # ISO dates compare correctly as strings
+            ws.insert_cols(col, 2)
             raipur_col = col
             break
         col += 2
