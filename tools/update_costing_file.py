@@ -53,6 +53,9 @@ LOG_ITEMS = [
     "Margin TMT",
 ]
 
+# Raipur electricity rate (Rs/unit), applied to billet power (E12) and rolling-mill power (E23)
+RAIPUR_POWER_RATE = 7.0
+
 
 def _clean_xlsx(filepath):
     """Remove external links, comments, and VML drawings from xlsx to prevent Excel errors."""
@@ -531,6 +534,10 @@ def update_workbook(wb, args):
     if args.tmt_raipur is not None:
         ws_r["F34"] = args.tmt_raipur
         updates_applied.append(f"Raipur F34 (TMT Mkt): {args.tmt_raipur}")
+
+    ws_r["E12"] = RAIPUR_POWER_RATE
+    ws_r["E23"] = RAIPUR_POWER_RATE
+    updates_applied.append(f"Raipur E12/E23 (Power Rs/unit): {RAIPUR_POWER_RATE}")
 
     # Compute all Raipur formula cells
     _compute_tab(ws_r, {}, is_ncr=False)
