@@ -138,6 +138,7 @@ To process multiple historical PDFs at once:
 **Why rebuild the change log?** The tool appends new date columns at the end. Processing historical dates out of order would result in non-chronological columns. Deleting and reprocessing in order produces a clean, chronological change log.
 
 ## Edge Cases
+- **Out-of-order dates**: a report older than the latest change-log date is inserted in date order (e.g. 21 Dec after 22 Dec was already logged), so a single late report no longer needs a full change-log rebuild
 - **Raipur power rate**: Rs 7.0/unit (E12 billet power, E23 rolling-mill power), set every run by `RAIPUR_POWER_RATE` in the update tool. Changed from 6.5 on 23 Dec 2026, applied from the 22 Dec 2026 report onward; earlier change-log columns use 6.5. NCR stays at 6.5
 - **Silico Manganese**: PDF reports in INR/ton — must divide by 1000 for the kg value in Excel
 - **NCR Scrap & Billet**: −500 adjustment is computed in Python and written as a plain number (no formulas)
