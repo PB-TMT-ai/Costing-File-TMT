@@ -49,6 +49,7 @@ user-invocable: false
 ### Raipur Tab (columns B-I, rows 7-35)
 - Rows 7-11: Raw material inputs (Pallet DRI, Pig Iron, Scrap, Silico Mn, Iron Ore DRI)
 - Row 12-14: Operating costs (Power, Stores, Manpower)
+- Power rate: Raipur E12 (billet, 700 units/t) and E23 (rolling mill, 120 units/t) are forced to Rs 7.0/unit by `RAIPUR_POWER_RATE` in `tools/update_costing_file.py` (was 6.5 until 22 Dec 2026). NCR power stays at Rs 6.5/unit
 - Row 15: Billet Cost total (computed: SUM of rows 7-14)
 - Row 16: Market price of Billet (input)
 - Row 17: Nett Margin (computed: I16 - I15)
